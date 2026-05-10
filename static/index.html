@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="GAN Chibi — batch-generate anime-style faces from the browser with live job status."
+    />
+    <title>GAN Chibi Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="/static/styles.css" />
+    <script src="/static/app.js" defer></script>
+  </head>
+  <body>
+    <div class="noise" aria-hidden="true"></div>
+    <div class="ambient-glow" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">GC</div>
+        <div class="brand-text">
+          <div class="brand-title">GAN Chibi Studio</div>
+          <div class="brand-subtitle">
+            Latent-space batches, queued inference, instant gallery
+          </div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a
+          class="repo-link"
+          href="https://github.com/yogitaranwa/GANChibi"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Source</a
+        >
+        <div class="status-pill" id="status-pill">Ready</div>
+      </div>
+    </header>
+
+    <main class="layout" id="main">
+      <section class="panel hero-panel" style="--stagger: 0">
+        <div class="hero-copy">
+          <p class="hero-eyebrow">Image batch generator</p>
+          <h1>Roll a fresh set of chibi-style portraits.</h1>
+          <p>
+            Choose how many samples to draw from the generator, start the job,
+            and watch progress while the worker paints your grid.
+          </p>
+        </div>
+
+        <form id="generator-form" class="generator-form" aria-label="Generation controls">
+          <label class="field">
+            <span>Number of images</span>
+            <input
+              id="num-images"
+              type="number"
+              min="1"
+              max="5"
+              step="1"
+              value="3"
+              aria-controls="num-range num-display"
+            />
+          </label>
+          <input
+            id="num-range"
+            type="range"
+            min="1"
+            max="5"
+            value="3"
+            aria-label="Number of images"
+          />
+          <button id="generate-btn" type="submit">Generate batch</button>
+        </form>
+
+        <div class="status-card">
+          <div class="status-row">
+            <div class="status-title">Job</div>
+            <div class="status-id" id="job-id">No active job</div>
+          </div>
+          <div class="status-message" id="status-text">
+            Choose a count and press generate.
+          </div>
+          <div class="blink-line" id="blink-line" hidden>
+            Synthesizing
+            <span id="image-count-blink" class="rainbow-blink">3</span>
+            frames
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-wrap">
+            <div class="progress-bar" id="progress-bar"></div>
+          </div>
+          <div class="error-text" id="error-text" hidden></div>
+        </div>
+      </section>
+
+      <section class="panel gallery-panel" style="--stagger: 1">
+        <div class="gallery-header">
+          <div>
+            <div class="gallery-title">Gallery</div>
+            <div class="gallery-subtitle">
+              Finished URLs land here as soon as the job completes.
+            </div>
+          </div>
+          <div class="count-display">
+            <span class="count-label">Batch size</span>
+            <span class="count-value" id="num-display">3</span>
+          </div>
+        </div>
+        <div class="image-grid" id="image-grid"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>Maintained by Yogita Kumari</span>
+      <span class="footer-dot" aria-hidden="true">·</span>
+      <a
+        href="https://github.com/yogitaranwa/GANChibi"
+        target="_blank"
+        rel="noopener noreferrer"
+        >github.com/yogitaranwa/GANChibi</a
+      >
+    </footer>
+  </body>
+</html>
